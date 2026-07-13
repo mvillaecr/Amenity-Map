@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+@import 'mapbox-gl/dist/mapbox-gl.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #f5f2ee;
+    color: #1a2332;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #C82228 #E8E4DF;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #E8E4DF;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #C82228;
+    border-radius: 2px;
+  }
+}
+
+/* Mapbox popup override */
+.mapboxgl-popup-content {
+  background: #F4F2EF;
+  color: #3D4542;
+  border-radius: 0;
+  border: 1px solid #3D4542;
+  padding: 10px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  box-shadow: 0 2px 12px rgba(61,69,66,0.15);
+}
+.mapboxgl-popup-tip {
+  border-top-color: #3D4542 !important;
+  border-bottom-color: #3D4542 !important;
+}
+.mapboxgl-popup-close-button {
+  color: #3D4542;
+  font-size: 16px;
+  right: 4px;
+  top: 2px;
+}
+/* Grayscale map canvas — HTML markers/popups are unaffected */
+.mapboxgl-canvas {
+  filter: grayscale(1) brightness(1.05) contrast(0.88);
+}
+.mapboxgl-ctrl-logo {
+  opacity: 0.5;
+}
+
+/* ── Cluster popup boxes ─────────────────────────────────────────────────── */
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+
+  body { background: white !important; margin: 0; padding: 0; }
+
+  /* When print preview is open, hide everything except the print root portal */
+  body.print-open > *:not(.print-root) { display: none !important; }
+
+  .print-root {
+    position: static !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .print-page {
+    padding: 0.35in !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  /* Avoid page breaks inside category boxes */
+  [style*="breakInside: avoid"],
+  [style*="break-inside: avoid"] {
+    break-inside: avoid;
+  }
+
+  .print-only { display: block !important; }
+}
+
+/* Hide print-fallback content on screen */
+.print-only { display: none; }
